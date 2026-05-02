@@ -1,9 +1,12 @@
 cmake_minimum_required(VERSION 4.0)
 set(CMAKE_C_STANDARD 11)
 
-project(lib0xc)
+project(lib0xc C)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+# only export debug symbols if someone is working on the project
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+endif()
 
 file(GLOB LIB_SOURCES src/0xc/*.c
                       src/0xc/std/*.c
@@ -47,6 +50,30 @@ target_compile_options(0xc PUBLIC
 	-Wfloat-equal
 	-Wpointer-arith
 )
+
+if (CMAKE_C_COMPILER_ID STREQUAL "Clang")
+  target_compile_options(0xc PUBLIC
+    -Wshorten-64-to-32
+    -Warray-bounds-pointer-arithmetic
+    -Wconditional-uninitialized
+    -Wloop-analysis
+    -Wshift-sign-overflow
+    -Wtautological-constant-in-range-compare
+    -Wcomma
+    -Wassign-enum
+    -Wformat-type-confusion
+    -Widiomatic-parentheses
+    -Wunreachable-code-aggressive
+    -Wthread-safety
+    -ftrivial-auto-var-init=zero
+    -Wno-duplicate-decl-specifier)
+elseif (CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  target_compile_options(0xc PUBLIC
+    -Wformat-signedness
+    -Wuninitialized
+    -Wlogical-op
+    -Wduplicated-cond)
+endif()
 
 target_include_directories(0xc PUBLIC src posix)
 
