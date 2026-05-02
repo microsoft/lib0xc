@@ -31,6 +31,13 @@ add_library(0xc
   ${LIB_SOURCES}
 )
 
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+  target_compile_options(0xc PRIVATE -g)
+elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
+  target_compile_options(0xc PRIVATE -O3)
+  target_link_options(0xc PRIVATE -O3)
+endif()
+
 target_compile_options(0xc PUBLIC
   -Werror
 	-Wall
