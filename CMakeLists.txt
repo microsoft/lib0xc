@@ -8,24 +8,28 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
   set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 endif()
 
-file(GLOB LIB_SOURCES src/0xc/*.c
-                      src/0xc/std/*.c
-                      src/0xc/std/call/field/type/*.c
-                      src/0xc/std/call/field/*.c
-                      src/0xc/sys/*.c
-                      src/0xc/sys/buff/*.c
-                      src/0xc/sys/buff/type/*.c
-                      src/0xc/sys/check/*.c
-                      src/0xc/sys/log/*.c
-                      posix/0xc/posix/std/alloc.c
-                      posix/0xc/posix/sys/buff/type/mmap.c
-                      posix/0xc/posix/sys/log/stream.c
-                      posix/0xc/posix/sys/panic.c)
+file(GLOB LIB_SOURCES 
+  src/0xc/*.c
+  src/0xc/std/*.c
+  src/0xc/std/call/field/type/*.c
+  src/0xc/std/call/field/*.c
+  src/0xc/sys/*.c
+  src/0xc/sys/buff/*.c
+  src/0xc/sys/buff/type/*.c
+  src/0xc/sys/check/*.c
+  src/0xc/sys/log/*.c
+  posix/0xc/posix/std/alloc.c
+  posix/0xc/posix/sys/buff/type/mmap.c
+  posix/0xc/posix/sys/log/stream.c
+  posix/0xc/posix/sys/panic.c
+)
 
-file(GLOB LIB_HEADERS src/0xc/shim/*.h
-                      src/0xc/std/*.h
-                      src/0xc/sys/*.h
-                      src/0xc/sys/buff/*.h)
+file(GLOB LIB_HEADERS 
+  src/0xc/shim/*.h
+  src/0xc/std/*.h
+  src/0xc/sys/*.h
+  src/0xc/sys/buff/*.h
+)
 
 add_library(0xc
   ${LIB_SOURCES}
@@ -40,22 +44,22 @@ endif()
 
 target_compile_options(0xc PUBLIC
   -Werror
-	-Wall
-	-Wextra
-	-Wcast-qual
-	-Wconversion
-	-Wformat=2
-	-Wformat-security
-	-Wnull-dereference
-	-Wvla
-	-Warray-bounds
-	-Wimplicit-fallthrough
-	-Wint-conversion
-	-Wdouble-promotion
-	-Wstrict-prototypes
-	-Wbad-function-cast
-	-Wfloat-equal
-	-Wpointer-arith
+  -Wall
+  -Wextra
+  -Wcast-qual
+  -Wconversion
+  -Wformat=2
+  -Wformat-security
+  -Wnull-dereference
+  -Wvla
+  -Warray-bounds
+  -Wimplicit-fallthrough
+  -Wint-conversion
+  -Wdouble-promotion
+  -Wstrict-prototypes
+  -Wbad-function-cast
+  -Wfloat-equal
+  -Wpointer-arith
 )
 
 if (CMAKE_C_COMPILER_ID STREQUAL "Clang")
@@ -73,13 +77,15 @@ if (CMAKE_C_COMPILER_ID STREQUAL "Clang")
     -Wunreachable-code-aggressive
     -Wthread-safety
     -ftrivial-auto-var-init=zero
-    -Wno-duplicate-decl-specifier)
+    -Wno-duplicate-decl-specifier
+  )
 elseif (CMAKE_C_COMPILER_ID STREQUAL "GNU")
   target_compile_options(0xc PUBLIC
     -Wformat-signedness
     -Wuninitialized
     -Wlogical-op
-    -Wduplicated-cond)
+    -Wduplicated-cond
+  )
 endif()
 
 target_include_directories(0xc PUBLIC src posix)
