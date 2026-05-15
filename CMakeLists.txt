@@ -60,6 +60,7 @@ target_compile_options(0xc PUBLIC
   -Wbad-function-cast
   -Wfloat-equal
   -Wpointer-arith
+  -Wundef
 )
 
 if (CMAKE_C_COMPILER_ID STREQUAL "Clang")
